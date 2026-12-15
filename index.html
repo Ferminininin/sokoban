@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>推箱子 Sokoban</title>
 <style>
 * { box-sizing: border-box; }
@@ -22,8 +22,14 @@ header p { color: #aab7ca; font-size: 13px; }
   gap: 22px;
   padding: 12px;
   flex-wrap: wrap;
+  width: 100%;
+  max-width: 100vw;
 }
 canvas {
+  width: min(640px, 94vw);
+  height: auto;
+  max-width: 100%;
+  display: block;
   background: #f3f0e5;
   border: 5px solid #8795a8;
   border-radius: 7px;
@@ -93,8 +99,30 @@ button:active { transform: scale(.97); }
   line-height: 1.9;
 }
 .rules h3 { color: white; }
-@media(max-width:700px) {
-  .panel { width: min(640px, 92vw); }
+@media (max-width: 700px) {
+  body { overflow-x: hidden; }
+  .game {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 10px;
+    padding: 6px;
+    width: 100%;
+  }
+  .panel {
+    width: 94vw;
+    max-width: 94vw;
+    padding: 12px;
+    margin: 0 auto;
+  }
+  canvas {
+    width: 94vw;
+    max-width: 94vw;
+    height: auto;
+    margin: 0 auto;
+  }
+  .directions { max-width: 160px; }
+  .directions button { padding: 8px; font-size: 18px; }
+  .stats { padding: 8px 4px; }
 }
 </style>
 </head>
@@ -234,7 +262,7 @@ function move(dx, dy) {
     player = { x: nx, y: ny };
   }
   steps++;
-  hintPath = null; // 走了一步后，原提示路径失效
+  hintPath = null;
   checkWin();
   updateUI();
   draw();
